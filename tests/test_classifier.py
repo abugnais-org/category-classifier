@@ -15,9 +15,9 @@ class FakeEncoder:
 
 
 CATEGORIES = {
-    "clothes": "clothes desc",
-    "electronics": "electronics desc",
-    "books": "books desc",
+    "clothes": ["clothes desc"],
+    "electronics": ["electronics desc"],
+    "books": ["books desc"],
 }
 
 VECTORS = {
@@ -68,3 +68,30 @@ def test_classify_rejects_blank_query(classifier, query):
 def test_empty_categories_rejected():
     with pytest.raises(ValueError):
         CategoryClassifier({}, model=FakeEncoder(VECTORS))
+
+
+def test_below_threshold_returns_unknown():
+    classifier = CategoryClassifier(CATEGORIES, model=FakeEncoder(VECTORS), threshold=0.999)
+
+    results = classifier.classify("red hoodie", top_n=3)
+
+    assert len(results) == 1
+    assert results[0][0] == "unknown"
+
+
+def test_best_exemplar_determines_category_score():
+    # A category's score is its best-matching exemplar: query [1,0] matches
+    # clothes exemplar c1 exactly (score 1.0) even though the centroid of
+    # c1/c2 would score lower than the books vector [0.8, 0.6].
+    vectors = {
+        "c1": [1.0, 0.0],
+        "c2": [0.0, 1.0],
+        "b1": [0.8, 0.6],
+        "q": [1.0, 0.0],
+    }
+    categories = {"clothes": ["c1", "c2"], "books": ["b1"]}
+    classifier = CategoryClassifier(categories, model=FakeEncoder(vectors), threshold=0.0)
+
+    results = classifier.classify("q", top_n=1)
+    assert results[0][0] == "clothes"
+    assert results[0][1] == pytest.approx(1.0)

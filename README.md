@@ -32,12 +32,12 @@ The image pre-downloads the embedding model at build time and runs as a non-root
 
 ```bash
 curl -X POST http://localhost:8000/classify -H "Content-Type: application/json" -d '{"query": "red hoodie", "top_n": 2}'
-# [{"category": "clothes", "score": 0.41}, {"category": "furniture", "score": 0.12}]
+# [{"category": "clothes", "score": 0.52}, {"category": "furniture", "score": 0.17}]
 
 curl -X POST http://localhost:8000/classify/batch -H "Content-Type: application/json" -d '{"queries": ["laptop", "banana bread"]}'
 ```
 
-Scores are cosine similarities in `[-1, 1]`, sorted descending. `top_n` must be between 1 and the number of categories (5); blank queries are rejected with `422`.
+Scores are cosine similarities in `[-1, 1]`, sorted descending. `top_n` must be between 1 and the number of categories (5); blank queries are rejected with `422`. If the best score is below the confidence threshold (0.20), a single `unknown` result is returned instead of a forced category.
 
 ## Tests
 
@@ -47,6 +47,19 @@ Scores are cosine similarities in `[-1, 1]`, sorted descending. `top_n` must be 
 ```
 
 The tests use a fake encoder and dependency overrides, so they run without downloading the model or installing torch.
+
+## Evaluation
+
+`evaluation/dataset.jsonl` is a golden set of 151 in-scope queries (30 per category) plus 20 out-of-scope queries that should be rejected as `unknown`. Run it with the real model:
+
+```bash
+pip install -r requirements.txt
+python -m evaluation.evaluate --verbose
+```
+
+It exits non-zero if overall accuracy drops below 0.85, any category below 0.70, or unknown-rejection below 0.70. CI runs it as a separate job. Latest measured results (threshold 0.20): **94.7% overall** (books 96.7%, clothes 100%, electronics 90.3%, food 100%, furniture 86.7%) and **90% unknown rejection**.
+
+Each category is described by several exemplar phrases in `app/categories.py`; a query's category score is its best cosine similarity over that category's exemplars.
 
 ## Powered by
 

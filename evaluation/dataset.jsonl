@@ -1,0 +1,171 @@
+{"query": "red hoodie", "expected": "clothes"}
+{"query": "mens slim fit jeans", "expected": "clothes"}
+{"query": "winter wool coat", "expected": "clothes"}
+{"query": "running shoes", "expected": "clothes"}
+{"query": "blue denim jacket", "expected": "clothes"}
+{"query": "black leather belt", "expected": "clothes"}
+{"query": "silk summer dress", "expected": "clothes"}
+{"query": "football jersey", "expected": "clothes"}
+{"query": "cotton t-shirt pack", "expected": "clothes"}
+{"query": "maternity leggings", "expected": "clothes"}
+{"query": "baseball cap", "expected": "clothes"}
+{"query": "rain boots", "expected": "clothes"}
+{"query": "formal suit blazer", "expected": "clothes"}
+{"query": "baby onesie", "expected": "clothes"}
+{"query": "yoga pants", "expected": "clothes"}
+{"query": "purple winter scarf", "expected": "clothes"}
+{"query": "warm gloves for cold weather", "expected": "clothes"}
+{"query": "swim trunks", "expected": "clothes"}
+{"query": "pajama set", "expected": "clothes"}
+{"query": "varsity jacket", "expected": "clothes"}
+{"query": "pleated skirt", "expected": "clothes"}
+{"query": "linen shirt", "expected": "clothes"}
+{"query": "hiking socks", "expected": "clothes"}
+{"query": "wedding dress", "expected": "clothes"}
+{"query": "steel toe work boots", "expected": "clothes"}
+{"query": "kids raincoat", "expected": "clothes"}
+{"query": "sports bra", "expected": "clothes"}
+{"query": "necktie for a suit", "expected": "clothes"}
+{"query": "thermal underwear", "expected": "clothes"}
+{"query": "vintage band t-shirt", "expected": "clothes"}
+{"query": "wireless earbuds", "expected": "electronics"}
+{"query": "iphone charger cable", "expected": "electronics"}
+{"query": "55 inch 4k tv", "expected": "electronics"}
+{"query": "laptop stand", "expected": "electronics"}
+{"query": "bluetooth speaker", "expected": "electronics"}
+{"query": "gaming keyboard", "expected": "electronics"}
+{"query": "usb c hub", "expected": "electronics"}
+{"query": "noise cancelling headphones", "expected": "electronics"}
+{"query": "smartwatch", "expected": "electronics"}
+{"query": "portable power bank", "expected": "electronics"}
+{"query": "drone with camera", "expected": "electronics"}
+{"query": "wifi router", "expected": "electronics"}
+{"query": "monitor light bar", "expected": "electronics"}
+{"query": "action camera", "expected": "electronics"}
+{"query": "electric toothbrush", "expected": "electronics"}
+{"query": "robot vacuum cleaner", "expected": "electronics"}
+{"query": "portable video projector", "expected": "electronics"}
+{"query": "webcam for video calls", "expected": "electronics"}
+{"query": "gaming mouse", "expected": "electronics"}
+{"query": "external hard drive 1tb", "expected": "electronics"}
+{"query": "smart home hub", "expected": "electronics"}
+{"query": "electric kettle", "expected": "electronics"}
+{"query": "professional hair dryer", "expected": "electronics"}
+{"query": "gaming console controller", "expected": "electronics"}
+{"query": "vr headset virtual reality", "expected": "electronics"}
+{"query": "usb portable fan", "expected": "electronics"}
+{"query": "digital alarm clock", "expected": "electronics"}
+{"query": "e-reader kindle", "expected": "electronics"}
+{"query": "dash cam car camera", "expected": "electronics"}
+{"query": "laser printer for office", "expected": "electronics"}
+{"query": "smart doorbell camera", "expected": "electronics"}
+{"query": "mystery novel recommendations", "expected": "books"}
+{"query": "italian cookbook", "expected": "books"}
+{"query": "harry potter paperback", "expected": "books"}
+{"query": "calculus textbook", "expected": "books"}
+{"query": "science fiction book series", "expected": "books"}
+{"query": "childrens picture book", "expected": "books"}
+{"query": "biography of steve jobs", "expected": "books"}
+{"query": "poetry collection", "expected": "books"}
+{"query": "manga volume 12", "expected": "books"}
+{"query": "history of roman empire book", "expected": "books"}
+{"query": "atomic habits self help book", "expected": "books"}
+{"query": "english dictionary and thesaurus", "expected": "books"}
+{"query": "comic book collection", "expected": "books"}
+{"query": "travel guide to japan", "expected": "books"}
+{"query": "agatha christie novel", "expected": "books"}
+{"query": "python programming book", "expected": "books"}
+{"query": "world atlas", "expected": "books"}
+{"query": "horror stories anthology", "expected": "books"}
+{"query": "romance novel paperback", "expected": "books"}
+{"query": "biology textbook for class", "expected": "books"}
+{"query": "adult coloring book", "expected": "books"}
+{"query": "pride and prejudice classic literature", "expected": "books"}
+{"query": "business management book", "expected": "books"}
+{"query": "music theory book", "expected": "books"}
+{"query": "french language learning book", "expected": "books"}
+{"query": "sports magazine subscription", "expected": "books"}
+{"query": "marvel graphic novel", "expected": "books"}
+{"query": "organic chemistry textbook", "expected": "books"}
+{"query": "short stories collection", "expected": "books"}
+{"query": "bible study book", "expected": "books"}
+{"query": "leather sofa three seater", "expected": "furniture"}
+{"query": "wooden dining table", "expected": "furniture"}
+{"query": "ergonomic office chair", "expected": "furniture"}
+{"query": "tall oak bookshelf", "expected": "furniture"}
+{"query": "queen size bed frame", "expected": "furniture"}
+{"query": "marble coffee table", "expected": "furniture"}
+{"query": "wardrobe closet organizer", "expected": "furniture"}
+{"query": "home office desk", "expected": "furniture"}
+{"query": "patio chair set", "expected": "furniture"}
+{"query": "nightstand with drawers", "expected": "furniture"}
+{"query": "recliner armchair", "expected": "furniture"}
+{"query": "wooden tv stand cabinet", "expected": "furniture"}
+{"query": "kids bunk bed", "expected": "furniture"}
+{"query": "dresser with mirror", "expected": "furniture"}
+{"query": "nursery rocking chair", "expected": "furniture"}
+{"query": "metal filing cabinet", "expected": "furniture"}
+{"query": "kitchen island stools", "expected": "furniture"}
+{"query": "entryway storage bench", "expected": "furniture"}
+{"query": "slim shoe cabinet", "expected": "furniture"}
+{"query": "makeup vanity table", "expected": "furniture"}
+{"query": "ladder shelf bookcase", "expected": "furniture"}
+{"query": "futon sofa bed", "expected": "furniture"}
+{"query": "dining chairs set of four", "expected": "furniture"}
+{"query": "standing desk frame", "expected": "furniture"}
+{"query": "baby crib for nursery", "expected": "furniture"}
+{"query": "outdoor garden bench", "expected": "furniture"}
+{"query": "extendable dining table", "expected": "furniture"}
+{"query": "closet shoe rack", "expected": "furniture"}
+{"query": "chest of drawers for bedroom", "expected": "furniture"}
+{"query": "hallway console table", "expected": "furniture"}
+{"query": "how to cook rice", "expected": "food"}
+{"query": "fresh sourdough bread", "expected": "food"}
+{"query": "plain greek yogurt", "expected": "food"}
+{"query": "dozen free range eggs", "expected": "food"}
+{"query": "bunch of organic bananas", "expected": "food"}
+{"query": "chocolate chip cookies", "expected": "food"}
+{"query": "frozen pepperoni pizza", "expected": "food"}
+{"query": "pasta sauce jar", "expected": "food"}
+{"query": "almond milk carton", "expected": "food"}
+{"query": "sourdough starter recipe", "expected": "food"}
+{"query": "frozen salmon fillets", "expected": "food"}
+{"query": "honey roasted peanuts", "expected": "food"}
+{"query": "orange juice bottle", "expected": "food"}
+{"query": "cheese platter assortment", "expected": "food"}
+{"query": "raw almonds bulk", "expected": "food"}
+{"query": "instant ramen noodles", "expected": "food"}
+{"query": "chocolate birthday cake", "expected": "food"}
+{"query": "fresh strawberries punnet", "expected": "food"}
+{"query": "extra virgin olive oil", "expected": "food"}
+{"query": "dark roast coffee beans", "expected": "food"}
+{"query": "green tea bags", "expected": "food"}
+{"query": "canned black beans", "expected": "food"}
+{"query": "pure maple syrup", "expected": "food"}
+{"query": "popcorn kernels bag", "expected": "food"}
+{"query": "trail mix nuts", "expected": "food"}
+{"query": "vanilla ice cream tub", "expected": "food"}
+{"query": "hot sauce bottle", "expected": "food"}
+{"query": "pancake mix box", "expected": "food"}
+{"query": "peanut butter jar", "expected": "food"}
+{"query": "raw honey jar", "expected": "food"}
+{"query": "what is the weather today", "expected": "unknown"}
+{"query": "who won the football match last night", "expected": "unknown"}
+{"query": "translate hello into spanish", "expected": "unknown"}
+{"query": "what is 12 multiplied by 8", "expected": "unknown"}
+{"query": "how old is the universe", "expected": "unknown"}
+{"query": "best airlines to fly to paris", "expected": "unknown"}
+{"query": "how to fix a leaking faucet", "expected": "unknown"}
+{"query": "stock price of apple today", "expected": "unknown"}
+{"query": "distance from earth to the moon", "expected": "unknown"}
+{"query": "how tall is mount everest", "expected": "unknown"}
+{"query": "recipe for cement concrete mix", "expected": "unknown"}
+{"query": "dog training tips", "expected": "unknown"}
+{"query": "best movie to watch tonight", "expected": "unknown"}
+{"query": "how do airplanes fly", "expected": "unknown"}
+{"query": "visa requirements for travel to brazil", "expected": "unknown"}
+{"query": "what time is it in tokyo", "expected": "unknown"}
+{"query": "how to change a bicycle tire", "expected": "unknown"}
+{"query": "symptoms of flu virus", "expected": "unknown"}
+{"query": "who painted the mona lisa", "expected": "unknown"}
+{"query": "who is the president of france", "expected": "unknown"}

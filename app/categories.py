@@ -1,7 +1,36 @@
 CATEGORIES = {
-    "clothes": "This is a clothing item or apparel such as a shirt, hoodie, dress, jeans, jacket or shoes worn for dressing",
-    "electronics": "This is an electronic device or gadget such as a smartphone, laptop computer, headphones, television or charger",
-    "books": "This is a book or printed publication such as a novel, textbook, magazine or comic book for reading",
-    "furniture": "This is a piece of furniture such as a chair, table, sofa, bed or desk for a home",
-    "food": "This is food or a cooked meal, including cooking ingredients and recipes such as rice, pasta, bread, pizza, fruit and chocolate",
+    "clothes": [
+        "clothing apparel garment worn on the body",
+        "a shirt hoodie dress jeans jacket shorts trousers skirt",
+        "shoes boots sneakers footwear for feet",
+        "hat cap scarf gloves belt accessories worn",
+        "underwear pajamas swimwear sleepwear",
+    ],
+    "electronics": [
+        "electronic gadget device powered by battery electricity",
+        "smartphone laptop tablet computer monitor television screen",
+        "headphones earbuds speaker microphone audio equipment",
+        "charger cable usb hub router webcam printer",
+        "camera drone smartwatch wearable technology device",
+        "home appliance kettle hair dryer vacuum fan electric",
+    ],
+    "books": [
+        "book novel story published for reading",
+        "textbook educational study guide dictionary atlas manual",
+        "magazine comic manga graphic novel publication",
+        "biography poetry literature classic fiction nonfiction writing",
+    ],
+    "furniture": [
+        "furniture for a home interior room",
+        "chair table desk sofa bed wardrobe shelf",
+        "cabinet dresser nightstand storage furniture drawers",
+        "outdoor patio garden bench furniture",
+    ],
+    "food": [
+        "food edible nourishment eat meal ingredients grocery",
+        "cooked dish recipe cooking prepare meal kitchen food",
+        "fruit vegetable meat dairy eggs bread snacks",
+        "chocolate ice cream nuts honey sweets dessert cake",
+        "drink beverage juice coffee tea milk soda",
+    ],
 }
