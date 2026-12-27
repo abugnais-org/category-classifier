@@ -2,10 +2,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main_module
-from app.main import app, get_classifier
+from app.database import QueryLog, make_engine, make_session_factory
+from app.main import app, get_classifier, get_session
 
 
 class FakeClassifier:
+    model_name = "fake-model"
+    threshold = 0.2
+
     def classify(self, query, top_n=1):
         return [("clothes", 0.91), ("food", 0.42)][:top_n]
 
@@ -13,12 +17,30 @@ class FakeClassifier:
         return [[("electronics", 0.88)][:top_n] for _ in queries]
 
 
+@pytest.fixture
+def test_session():
+    engine = make_engine("sqlite://")
+    factory = make_session_factory(engine)
+    from app.database import Base
+
+    Base.metadata.create_all(engine)
+    session = factory()
+    yield session
+    session.close()
+
+
 @pytest.fixture(autouse=True)
-def override_classifier():
+def override_dependencies(test_session):
     fake = FakeClassifier()
     app.dependency_overrides[get_classifier] = lambda: fake
+
+    def override_get_session():
+        yield test_session
+
+    app.dependency_overrides[get_session] = override_get_session
     yield
     app.dependency_overrides.pop(get_classifier, None)
+    app.dependency_overrides.pop(get_session, None)
 
 
 @pytest.fixture
@@ -54,6 +76,29 @@ def test_classify_batch_endpoint(client):
     response = client.post("/classify/batch", json={"queries": ["laptop", "tv"]})
     assert response.status_code == 200
     assert response.json() == [[{"category": "electronics", "score": 0.88}]] * 2
+
+
+def test_classify_logs_query(client, test_session):
+    response = client.post("/classify", json={"query": "red hoodie", "top_n": 2})
+    assert response.status_code == 200
+
+    rows = test_session.query(QueryLog).all()
+    assert len(rows) == 1
+    assert rows[0].query == "red hoodie"
+    assert rows[0].top_n == 2
+    assert rows[0].model_name == "fake-model"
+    assert rows[0].results == response.json()
+    assert rows[0].latency_ms is not None
+
+
+def test_batch_logs_one_row_per_query(client, test_session):
+    response = client.post("/classify/batch", json={"queries": ["laptop", "tv"]})
+    assert response.status_code == 200
+
+    rows = test_session.query(QueryLog).order_by(QueryLog.id).all()
+    assert [row.query for row in rows] == ["laptop", "tv"]
+    assert rows[0].batch_id is not None
+    assert rows[0].batch_id == rows[1].batch_id
 
 
 @pytest.mark.parametrize("payload", [

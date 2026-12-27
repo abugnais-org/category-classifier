@@ -73,13 +73,28 @@ def main(argv=None):
     parser.add_argument("--min-category-accuracy", type=float, default=0.70)
     parser.add_argument("--min-unknown-accuracy", type=float, default=0.70)
     parser.add_argument("--verbose", action="store_true", help="list every miss")
+    parser.add_argument("--from-db", action="store_true",
+                        help="load taxonomy and examples from the database (seeding it first) instead of code/JSONL")
     args = parser.parse_args(argv)
 
-    examples = load_dataset(args.dataset)
-    if args.threshold is None:
-        classifier = CategoryClassifier(CATEGORIES)
+    if args.from_db:
+        from app.database import EvalExample, SessionLocal, init_db, load_taxonomy
+
+        init_db()
+        with SessionLocal() as session:
+            taxonomy = load_taxonomy(session)
+            examples = [
+                {"query": row.query, "expected": row.expected}
+                for row in session.query(EvalExample).order_by(EvalExample.id).all()
+            ]
     else:
-        classifier = CategoryClassifier(CATEGORIES, threshold=args.threshold)
+        taxonomy = CATEGORIES
+        examples = load_dataset(args.dataset)
+
+    if args.threshold is None:
+        classifier = CategoryClassifier(taxonomy)
+    else:
+        classifier = CategoryClassifier(taxonomy, threshold=args.threshold)
     metrics = evaluate(classifier, examples)
 
     print(f"in-scope accuracy:  {metrics['in_scope_accuracy']:.3f} (gate {args.min_accuracy})")
